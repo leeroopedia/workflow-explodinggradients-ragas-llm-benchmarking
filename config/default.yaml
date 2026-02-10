@@ -1,0 +1,38 @@
+# LLM Benchmarking Configuration
+# ================================
+# Edit this file to customize your benchmark setup.
+
+# Models to benchmark - add or remove models as needed
+models:
+  - "gpt-4o-mini"
+  - "gpt-4o"
+  - "gpt-4.1-nano-2025-04-14"
+
+# Dataset settings
+dataset:
+  name: "discount_benchmark"
+  backend: "local/csv"
+  root_dir: "data"
+
+# Prompt settings
+prompt:
+  # Default model for single-run mode (overridden by --model flag)
+  default_model: "gpt-4o-mini"
+  # Response format expected from models
+  response_format: "json_object"
+
+# Experiment settings
+experiment:
+  # Backend for storing experiment results
+  backend: "local/csv"
+  # Directory for experiment outputs
+  output_dir: "experiments"
+
+# Metric settings
+metrics:
+  discount_accuracy:
+    name: "discount_accuracy"
+    type: "discrete"
+    allowed_values:
+      - "correct"
+      - "incorrect"
